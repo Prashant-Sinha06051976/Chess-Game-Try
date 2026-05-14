@@ -183,11 +183,12 @@
       updateStatus();
     }
 
-    board = Chessboard("board", {
-      draggable: true,
-      position: "start",
-      onDrop: onDrop
-    });
+   board = Chessboard("board", {
+     draggable: true,
+     position: "start",
+     pieceTheme:"https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png",
+     onDrop: onDrop
+});
 
     updateStatus();
 
