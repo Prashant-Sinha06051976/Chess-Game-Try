@@ -75,7 +75,13 @@
     <div id="board"></div>
 
     <div class="sidebar">
+      <h2>Difficulty</h2>
 
+      <select id="difficulty">
+        <option value="0">Easy</option>
+        <option value="1" selected>Medium</option>
+        <option value="2">Hard</option>
+    </select>
       <h2>Status</h2>
       <p id="status">Game in Progress</p>
 
@@ -143,21 +149,53 @@
 
     function makeComputerMove() {
 
-      if (game.game_over()) return;
+  if (game.game_over()) return;
 
-      const possibleMoves = game.moves();
+  const possibleMoves = game.moves();
 
-      const randomMove =
-        possibleMoves[
-          Math.floor(Math.random() * possibleMoves.length)
-        ];
+  const difficulty =
+    document.getElementById("difficulty").value;
 
-      game.move(randomMove);
+  let move;
 
-      board.position(game.fen());
+  // EASY
+  if (difficulty == "0") {
 
-      updateStatus();
-    }
+    move =
+      possibleMoves[
+        Math.floor(Math.random() * possibleMoves.length)
+      ];
+
+  }
+
+  // MEDIUM
+  else if (difficulty == "1") {
+
+    const mediumMoves = possibleMoves.slice(
+      0,
+      Math.min(10, possibleMoves.length)
+    );
+
+    move =
+      mediumMoves[
+        Math.floor(Math.random() * mediumMoves.length)
+      ];
+
+  }
+
+  // HARD
+  else {
+
+    move = possibleMoves[0];
+
+  }
+
+  game.move(move);
+
+  board.position(game.fen());
+
+  updateStatus();
+}
 
     function onDrop(source, target) {
 
